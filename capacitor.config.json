@@ -1,0 +1,6 @@
+{
+  "appId": "com.organizador.app",
+  "appName": "Organizador",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
