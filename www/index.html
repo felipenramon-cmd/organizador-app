@@ -162,7 +162,7 @@ h1{font-size:26px}
 <section id="tab-nt" hidden>
 <div class="grid">
   <aside class="panel side">
-    <div class="nbar"><button class="btn primary" type="button" id="ntNew">+ Nota</button><button class="btn" type="button" id="ntCam">📷 Foto</button></div>
+    <div class="nbar"><button class="btn primary" type="button" id="ntNew">+ Nota</button><button class="btn" type="button" id="ntCam">📷 Foto</button><button class="btn" type="button" id="ntAud">🎙 Áudio</button></div>
     <input type="text" id="ntSearch" data-k="ntsearch" placeholder="Buscar notas…" aria-label="Buscar notas">
     <div id="ntList"></div>
   </aside>
@@ -366,7 +366,7 @@ function lsSave(){try{localStorage.setItem(LS,JSON.stringify(notes))}catch(e){to
 function cur(){return notes.find(function(n){return n.id===sel})}
 
 // Áudio: gravação com o microfone, guardada no IndexedDB do aparelho
-var DBP=null,rec=null,urls={},MAXA=5,MAXSEC=300;
+var DBP=null,rec=null,urls={},MAXA=5,MAXSEC=300,audTarget="cur";
 function idb(){return DBP||(DBP=new Promise(function(res,rej){try{var r=indexedDB.open("organizador",1);r.onupgradeneeded=function(){r.result.createObjectStore("audio")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}}))}
 function aTx(mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction("audio",mode),rq=fn(t.objectStore("audio"));t.oncomplete=function(){res(rq&&rq.result)};t.onerror=function(){rej(t.error)}})})}
 function aPut(id,b){return aTx("readwrite",function(s){return s.put(b,id)})}
@@ -382,9 +382,12 @@ async function saveAudio(noteId,blob,dur){
   if(!base){drop(id);return}
   save(Object.assign({},base,{audios:(base.audios||[]).concat([{id:id,dur:dur,created:Date.now()}])}));
 }
-async function startRec(){
-  var n=cur();if(!n||rec)return;
-  if((n.audios||[]).length>=MAXA){toast("Limite de "+MAXA+" áudios por nota.");return}
+async function startRec(isNew){
+  if(rec)return;
+  audTarget=isNew?"new":"cur";
+  var n=null;
+  if(isNew){var c0=collect();if(c0)save(c0,true)}
+  else{n=cur();if(!n)return;if((n.audios||[]).length>=MAXA){toast("Limite de "+MAXA+" áudios por nota.");return}}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$("fAud").click();return}
   var stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
@@ -393,8 +396,9 @@ async function startRec(){
   var mr;
   try{mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}
   catch(e){stream.getTracks().forEach(function(t){t.stop()});$("fAud").click();return}
-  var chunks=[],info={mr:mr,start:Date.now(),timer:null,noteId:n.id};
+  var chunks=[],info={mr:mr,start:Date.now(),timer:null,noteId:n?n.id:null};
   rec=info;
+  if(isNew){var nn={id:uid(),title:"Áudio "+fmtDT(),text:"",photos:[],audios:[],created:Date.now()};info.noteId=nn.id;sel=nn.id;save(nn)}
   mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
   mr.onstop=function(){
     clearInterval(info.timer);var dur=(Date.now()-info.start)/1000;
@@ -408,7 +412,12 @@ async function startRec(){
   render();
 }
 function stopRec(){if(rec&&rec.mr.state!=="inactive")rec.mr.stop()}
-$("fAud").onchange=function(e){var f=e.target.files[0];e.target.value="";var n=cur();if(!f||!n)return;saveAudio(n.id,f,0)};
+$("fAud").onchange=function(e){
+  var f=e.target.files[0];e.target.value="";if(!f)return;
+  var n=cur();
+  if(audTarget==="new"||!n){n={id:uid(),title:"Áudio "+fmtDT(),text:"",photos:[],audios:[],created:Date.now()};sel=n.id;save(n)}
+  saveAudio(n.id,f,0);
+};
 
 function fmtDT(ts){var d=new Date(ts||Date.now()),p=function(x){return String(x).padStart(2,"0")};return p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes())}
 function toast(msg,undo){
@@ -493,6 +502,7 @@ function render(){
   var a=document.activeElement,key=a&&a.dataset?a.dataset.k:null,val=key?a.value:null,s0=key&&a.selectionStart,s1=key&&a.selectionEnd;
   if(editorFor&&editorFor===sel&&$("ntTitle")&&$("ntBody")){var c0=collect(),ix=c0?notes.findIndex(function(x){return x.id===c0.id}):-1;if(ix>=0)notes[ix]=c0}
   renderList();
+  $("ntAud").textContent=rec?"⏹ Parar":"🎙 Áudio";
   var m=$("ntMain");m.textContent="";editorFor=null;
   var n=cur();
   if(!n){m.appendChild(el("div","empty","Crie uma nota ou tire uma foto ao lado."))}
@@ -504,6 +514,11 @@ function render(){
     ti.oninput=auto;tx.oninput=auto;
     m.appendChild(ti);
     m.appendChild(el("div","sub","Editada em "+fmtDT(n.updated||n.created)));
+    if(rec&&rec.noteId===n.id){
+      var rb=el("div","recbar");rb.appendChild(el("span","recdot"));
+      var rt=el("b",null,mmss((Date.now()-rec.start)/1000));rt.id="recT";rb.appendChild(rt);rb.appendChild(el("span",null,"Gravando…"));
+      var st=el("button","btn primary","Parar");st.type="button";st.onclick=stopRec;rb.appendChild(st);m.appendChild(rb);
+    }
     m.appendChild(tx);
     var ps=n.photos||[];
     if(ps.length){
@@ -517,11 +532,6 @@ function render(){
       m.appendChild(g);
     }
     var as=n.audios||[];
-    if(rec&&rec.noteId===n.id){
-      var rb=el("div","recbar");rb.appendChild(el("span","recdot"));
-      var rt=el("b",null,mmss((Date.now()-rec.start)/1000));rt.id="recT";rb.appendChild(rt);rb.appendChild(el("span",null,"Gravando…"));
-      var st=el("button","btn primary","Parar");st.type="button";st.onclick=stopRec;rb.appendChild(st);m.appendChild(rb);
-    }
     if(as.length){
       as.forEach(function(a,idx){
         var w=el("div","aud");
@@ -556,6 +566,7 @@ $("ntNew").onclick=function(){
   var n={id:uid(),title:"",text:"",photos:[],created:Date.now()};sel=n.id;save(n);$("ntTitle").focus();
 };
 $("ntCam").onclick=function(){target="new";$("fCam").click()};
+$("ntAud").onclick=function(){if(rec)stopRec();else startRec(true)};
 $("ntSearch").addEventListener("input",function(e){q=e.target.value;renderList()});
 
 notes=lsLoad();var f0=notes.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)})[0];if(f0)sel=f0.id;render();
