@@ -117,6 +117,32 @@ input[type=text].title:focus{background:var(--fill)}
 .vr.edit{grid-template-columns:1fr 1fr}
 .vr.edit .btns{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
 
+.dks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.dk{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);background:var(--fill);border:1.5px solid transparent;border-radius:18px;padding:14px;cursor:pointer}
+.dk:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.dk b{font-size:16px;font-weight:700}
+.dk small{color:var(--mute);font-size:12.5px}
+.dk .due-b{align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:99px;padding:2px 9px}
+.dk .pbar{margin-top:2px}
+.prhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.prhead h2,.prtitle{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.prow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.prow .en{font-weight:600}
+.prow .pt{color:var(--mute);font-size:14px}
+.prow .ra{display:flex}
+.prow.edit{grid-template-columns:1fr}
+.fc{background:var(--fill);border-radius:22px;padding:28px 20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:14px;margin:16px 0}
+.fc .lb{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.fc .q{font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.fc .a{font-size:20px;font-weight:600;color:var(--accent);line-height:1.3}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rates .btn{padding:14px 8px}
+.rates .again{background:color-mix(in srgb,var(--late) 14%,transparent);color:var(--late)}
+.btn.wide{width:100%;padding:15px}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:flex;gap:4px;background:var(--fill);padding:3px;border-radius:12px}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--mute);padding:7px 11px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
 .toast,#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;display:none;gap:14px;align-items:center;font-size:14px;box-shadow:var(--shadow);z-index:20}
 .toast button,#toast button{font:inherit;font-weight:700;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
@@ -125,7 +151,7 @@ input[type=text].title:focus{background:var(--fill)}
 h1{font-size:26px}
 .grid{grid-template-columns:1fr}
 .panel{padding:14px;border-radius:20px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
 .tabs button{flex-direction:column;justify-content:center;gap:3px;font-size:11.5px;padding:8px 4px;border-radius:14px}
 .tabs button[aria-pressed=true]{background:transparent;color:var(--accent);box-shadow:none}
 .tabs svg{width:24px;height:24px}
@@ -145,7 +171,7 @@ h1{font-size:26px}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>Organizador</h1><nav class="tabs" id="tabs"><button type="button" data-t="checklists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span>Checklists</span></button><button type="button" data-t="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Notas</span></button><button type="button" data-t="ingles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.2 2.6 5.6 5.5 7M12 5c-.6 3.2-2.8 5.9-6.5 7.5"/><path d="M13 21l4-10 4 10M14.4 18h5.2"/></svg><span>Inglês</span></button></nav><div class="bk"><button type="button" class="btn" id="bkEx">Backup</button><button type="button" class="btn" id="bkIm">Restaurar</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+<div class="top"><h1>Organizador</h1><nav class="tabs" id="tabs"><button type="button" data-t="checklists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span>Checklists</span></button><button type="button" data-t="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Notas</span></button><button type="button" data-t="ingles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.2 2.6 5.6 5.5 7M12 5c-.6 3.2-2.8 5.9-6.5 7.5"/><path d="M13 21l4-10 4 10M14.4 18h5.2"/></svg><span>Inglês</span></button><button type="button" data-t="praticar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span>Praticar</span></button></nav><div class="bk"><button type="button" class="btn" id="bkEx">Backup</button><button type="button" class="btn" id="bkIm">Restaurar</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
 <section id="tab-cl">
 <div class="grid">
 
@@ -587,6 +613,9 @@ if(window.claude&&claude.use){
 })();
 </script>
 
+<section id="tab-pr" hidden>
+<div class="panel" id="prMain"></div>
+</section>
 <div id="toast3" class="toast"><span id="toast3Msg"></span><button id="undo3">Desfazer</button></div>
 <script>
 // Aba de inglês: frases e traduções
@@ -668,7 +697,7 @@ $("vSearch").addEventListener("input",function(e){q=e.target.value;render()});
 $("vHidePt").onclick=function(){hide=hide==="pt"?null:"pt";rev={};render()};
 $("vHideEn").onclick=function(){hide=hide==="en"?null:"en";rev={};render()};
 
-items=lsLoad();render();
+items=lsLoad();render();window.OrgVocab=function(){return items};
 
 if(window.claude&&claude.use){
   claude.use("db").then(function(db){
@@ -701,7 +730,7 @@ document.getElementById("bkEx").onclick=async function(){
   var name="organizador-backup-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".json";
   var ntc=JSON.parse(JSON.stringify(get("nt_v1")));
   for(var i=0;i<ntc.length;i++){var au=ntc[i].audios||[];for(var j=0;j<au.length;j++){try{var bl=await aget(au[j].id);if(bl)au[j].data=await toURL(bl)}catch(e){}}}
-  var data=JSON.stringify({app:"organizador",v:2,date:d.toISOString(),cl:get("cl_v1"),nt:ntc,vc:get("vc_v1")});
+  var data=JSON.stringify({app:"organizador",v:2,date:d.toISOString(),cl:get("cl_v1"),nt:ntc,vc:get("vc_v1"),pr:JSON.parse(localStorage.getItem("pr_v1")||"null"),pg:JSON.parse(localStorage.getItem("pr_prog_v1")||"null")});
   try{
     var P=window.Capacitor&&window.Capacitor.Plugins;
     if(P&&P.Filesystem&&P.Share){
@@ -728,6 +757,8 @@ document.getElementById("bkFile").onchange=function(e){
         var merged=cur.filter(function(i){return!ids[i.id]}).concat(inc);
         localStorage.setItem(x[0],JSON.stringify(merged));
       });
+      if(Array.isArray(o.pr)){var cd=[];try{cd=JSON.parse(localStorage.getItem("pr_v1")||"[]")||[]}catch(e){}var pids={};o.pr.forEach(function(i){pids[i.id]=1});localStorage.setItem("pr_v1",JSON.stringify(cd.filter(function(i){return!pids[i.id]}).concat(o.pr)))}
+      if(o.pg&&typeof o.pg==="object"){var cp={};try{cp=JSON.parse(localStorage.getItem("pr_prog_v1")||"{}")||{}}catch(e){}localStorage.setItem("pr_prog_v1",JSON.stringify(Object.assign(cp,o.pg)))}
       location.reload();
     }catch(err){msg("Arquivo de backup inválido.")}
   };
@@ -737,14 +768,266 @@ document.getElementById("bkFile").onchange=function(e){
 </script>
 
 <script>
+// Aba Praticar: blocos de frases com treino de memorização
+(function(){
+var KD="pr_v1",KP="pr_prog_v1",DAY=86400000,GAP=[0,0,1,3,7,14];
+var STARTERS=[
+{id:"s-retomar",title:"Retomar contato",cards:[
+["It's been a while! How have you been?","Quanto tempo! Como você tem andado?"],
+["It's been a while since we last talked.","Faz um tempo desde a última vez que conversamos."],
+["What have you been up to?","O que você tem feito?"],
+["Let's catch up soon.","Vamos colocar o papo em dia em breve."],
+["Long time no see.","Quanto tempo sem te ver."],
+["It's great to hear from you.","Que bom ter notícias suas."],
+["Sorry for the late reply.","Desculpa pela demora na resposta."],
+["I hope you're doing well.","Espero que você esteja bem."]]},
+{id:"s-reunioes",title:"Reuniões e briefing",cards:[
+["Let me walk you through the brief.","Deixa eu te apresentar o briefing passo a passo."],
+["Let's align on the timeline.","Vamos alinhar o cronograma."],
+["Could you share the deck after the call?","Você pode compartilhar a apresentação depois da call?"],
+["I'll circle back with you by Friday.","Eu retorno para você até sexta."],
+["Can we move this to next week?","Podemos passar isso para a semana que vem?"],
+["Let me check and get back to you.","Deixa eu verificar e te respondo."],
+["Does that work for everyone?","Isso funciona para todo mundo?"],
+["Just to make sure we're on the same page.","Só para garantir que estamos na mesma página."],
+["What are the next steps?","Quais são os próximos passos?"]]},
+{id:"s-creators",title:"Creators e campanhas",cards:[
+["We're looking for creators who fit the brand.","Estamos buscando creators que combinem com a marca."],
+["Their engagement rate is above average.","A taxa de engajamento deles está acima da média."],
+["The content needs approval before posting.","O conteúdo precisa de aprovação antes de ser publicado."],
+["We're measuring reach and conversions.","Estamos medindo alcance e conversões."],
+["The campaign goes live on Monday.","A campanha vai ao ar na segunda."],
+["We'll send the creator a brief.","Vamos enviar um briefing para o creator."],
+["Can you share the performance report?","Você pode compartilhar o relatório de desempenho?"],
+["The audience is mostly women aged 18 to 34.","O público é majoritariamente de mulheres de 18 a 34 anos."],
+["We want the content to feel authentic.","Queremos que o conteúdo pareça autêntico."]]},
+{id:"s-proposta",title:"Proposta e negociação",cards:[
+["Here's our proposal for the campaign.","Aqui está nossa proposta para a campanha."],
+["That fits within the budget.","Isso cabe no orçamento."],
+["We can adjust the scope.","Podemos ajustar o escopo."],
+["What's your availability for a call?","Qual é a sua disponibilidade para uma call?"],
+["Could we revisit the pricing?","Podemos rever os valores?"],
+["We're open to other options.","Estamos abertos a outras opções."],
+["The deadline is tight, but doable.","O prazo está apertado, mas é possível."],
+["We'd love to work with you on this.","Adoraríamos trabalhar com você nisso."]]},
+{id:"s-diaadia",title:"Dia a dia",cards:[
+["I'm running a bit late.","Vou me atrasar um pouco."],
+["No worries, take your time.","Sem problema, sem pressa."],
+["I'll let you know.","Eu te aviso."],
+["Do you want to grab a coffee?","Quer tomar um café?"],
+["How was your weekend?","Como foi seu fim de semana?"],
+["I'm stuck in traffic.","Estou preso no trânsito."],
+["Could you say that again, please?","Pode repetir, por favor?"],
+["Nice to meet you.","Prazer em te conhecer."]]}
+].map(function(d){return{id:d.id,title:d.title,created:1,cards:d.cards.map(function(c,i){return{id:d.id+"-"+(i+1),en:c[0],pt:c[1]}})}});
+
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function jget(k){try{var v=localStorage.getItem(k);return v===null?null:JSON.parse(v)}catch(e){return null}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function btn(label,cls,fn){var b=el("button",cls,label);b.type="button";b.onclick=fn;return b}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var decks=jget(KD);if(!Array.isArray(decks)){decks=JSON.parse(JSON.stringify(STARTERS));jset(KD,decks)}
+var prog=jget(KP);if(!prog||typeof prog!=="object")prog={};
+var view="decks",deckId=null,dir="pt",sess=null,confirmDel=false,editCard=null,draft=null,focusAdd=false;
+
+function vocabDeck(){
+  var items=[];try{items=window.OrgVocab?window.OrgVocab():[]}catch(e){}
+  return{id:"vocab",title:"Meus aprendizados",virtual:true,cards:items.map(function(x){return{id:x.id,en:x.en,pt:x.pt}})};
+}
+function allDecks(){return decks.concat([vocabDeck()])}
+function getDeck(id){return allDecks().find(function(d){return d.id===id})}
+function dueCards(d){var n=Date.now();return d.cards.filter(function(c){var p=prog[c.id];return!p||p.due<=n})}
+function mastered(d){return d.cards.filter(function(c){return prog[c.id]&&prog[c.id].box>=4}).length}
+function save(){jset(KD,decks)}
+function speak(t){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){msg("Voz indisponível neste aparelho.");return}
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){msg("Não consegui reproduzir a voz.")}
+}
+var msgT=null;
+function msg(t){var b=$("prMsg");if(!b)return;b.textContent=t;b.hidden=false;clearTimeout(msgT);msgT=setTimeout(function(){b.hidden=true},3500)}
+function rate(c,kind){
+  var p=prog[c.id]||{box:1,due:0},now=Date.now();
+  if(kind==="again")p={box:1,due:now};
+  else if(kind==="hard")p={box:Math.max(1,p.box),due:now+DAY};
+  else{var b=Math.min(5,p.box+1);p={box:b,due:now+GAP[b]*DAY}}
+  prog[c.id]=p;jset(KP,prog);
+}
+function startSession(d,force){
+  var pool=dueCards(d);
+  if(!pool.length&&force)pool=d.cards.slice();
+  pool=shuffle(pool).slice(0,10);
+  sess={deck:d.id,queue:pool,idx:0,revealed:false,again:0,good:0,done:!pool.length,retried:{}};
+  view="train";render();
+}
+function answer(kind){
+  var c=sess.queue[sess.idx];rate(c,kind);
+  if(kind==="again"){sess.again++;if(!sess.retried[c.id]){sess.retried[c.id]=1;sess.queue.push(c)}}
+  else if(kind==="good")sess.good++;
+  sess.idx++;sess.revealed=false;
+  if(sess.idx>=sess.queue.length)sess.done=true;
+  render();
+}
+function pbar(pct){var p=el("div","pbar"),i=el("i");i.style.width=pct+"%";p.appendChild(i);return p}
+
+function viewDecks(m){
+  var h=el("div","prhead");h.appendChild(el("h2",null,"Praticar"));m.appendChild(h);
+  m.appendChild(el("div","hint","Blocos de frases curtas para memorizar. Abra um bloco para ver as frases ou treinar."));
+  var f=el("form","vadd");f.autocomplete="off";f.style.marginTop="14px";f.style.gridTemplateColumns="1fr auto";
+  var i=el("input");i.type="text";i.placeholder="Novo bloco (ex.: Apresentações)";i.setAttribute("aria-label","Nome do novo bloco");
+  var b=el("button","btn primary","+ Criar");b.type="submit";
+  f.appendChild(i);f.appendChild(b);
+  f.onsubmit=function(e){e.preventDefault();var t=i.value.trim();if(!t)return;var d={id:uid(),title:t,created:Date.now(),cards:[]};decks.push(d);save();deckId=d.id;view="deck";render()};
+  m.appendChild(f);
+  var g=el("div","dks");
+  allDecks().forEach(function(d){
+    var c=el("button","dk");c.type="button";
+    c.appendChild(el("b",null,d.title));
+    c.appendChild(el("small",null,d.cards.length+(d.cards.length===1?" frase":" frases")+(d.virtual?" · vindas da aba Inglês":"")));
+    c.appendChild(pbar(d.cards.length?Math.round(mastered(d)/d.cards.length*100):0));
+    var n=dueCards(d).length;
+    c.appendChild(n?el("span","due-b",n+" para revisar"):el("small",null,d.cards.length?"Em dia ✓":"Sem frases ainda"));
+    c.onclick=function(){deckId=d.id;view="deck";confirmDel=false;editCard=null;render()};
+    g.appendChild(c);
+  });
+  m.appendChild(g);
+}
+
+function viewDeck(m){
+  var d=getDeck(deckId);if(!d){view="decks";return viewDecks(m)}
+  var top=el("div","prhead");
+  top.appendChild(btn("← Blocos","btn",function(){view="decks";render()}));
+  m.appendChild(top);
+  if(d.virtual){m.appendChild(el("h2","prtitle",d.title))}
+  else{
+    var t=el("input","title");t.type="text";t.value=d.title;t.setAttribute("aria-label","Nome do bloco");
+    t.onchange=function(){d.title=t.value.trim()||"Sem título";save()};
+    t.onkeydown=function(e){if(e.key==="Enter")t.blur()};
+    m.appendChild(t);
+  }
+  var sub=el("div","sub");sub.appendChild(el("span",null,mastered(d)+" de "+d.cards.length+" dominadas"));sub.appendChild(pbar(d.cards.length?Math.round(mastered(d)/d.cards.length*100):0));
+  m.appendChild(sub);
+  if(d.virtual)m.appendChild(el("div","hint","Estas frases vêm do seu caderno na aba Inglês. Para editar, use aquela aba."));
+  var tools=el("div","tools");
+  var nd=dueCards(d).length;
+  var go=btn("▶ Treinar"+(nd?" ("+Math.min(nd,10)+")":""),"btn primary",function(){startSession(d,false)});
+  if(!d.cards.length)go.disabled=true;
+  tools.appendChild(go);
+  var sg=el("div","seg");
+  [["pt","PT → EN"],["en","EN → PT"]].forEach(function(x){var s=el("button",null,x[1]);s.type="button";s.setAttribute("aria-pressed",String(dir===x[0]));s.onclick=function(){dir=x[0];render()};sg.appendChild(s)});
+  tools.appendChild(sg);
+  if(!d.virtual){
+    var del=btn(confirmDel?"Confirmar exclusão":"Excluir bloco","btn",function(){
+      if(!confirmDel){confirmDel=true;render();return}
+      decks=decks.filter(function(x){return x.id!==d.id});d.cards.forEach(function(c){delete prog[c.id]});save();jset(KP,prog);confirmDel=false;view="decks";render();
+    });
+    tools.appendChild(del);
+  }
+  m.appendChild(tools);
+  if(!d.cards.length)m.appendChild(el("div","empty","Nenhuma frase neste bloco ainda."));
+  d.cards.forEach(function(c){
+    if(!d.virtual&&editCard===c.id&&draft){
+      var r=el("div","prow edit");
+      var e1=el("input");e1.type="text";e1.value=draft.en;e1.lang="en";e1.setAttribute("aria-label","Inglês");e1.oninput=function(){draft.en=e1.value};
+      var e2=el("input");e2.type="text";e2.value=draft.pt;e2.lang="pt-BR";e2.setAttribute("aria-label","Português");e2.oninput=function(){draft.pt=e2.value};
+      var ok=function(){var en=draft.en.trim(),pt=draft.pt.trim();if(!en||!pt)return;c.en=en;c.pt=pt;editCard=null;draft=null;save();render()};
+      var kd=function(e){if(e.key==="Enter"){e.preventDefault();ok()}else if(e.key==="Escape"){editCard=null;draft=null;render()}};
+      e1.onkeydown=kd;e2.onkeydown=kd;
+      var bs=el("div","tools");bs.style.marginBottom="0";
+      bs.appendChild(btn("Salvar","btn primary",ok));bs.appendChild(btn("Cancelar","btn",function(){editCard=null;draft=null;render()}));
+      r.appendChild(e1);r.appendChild(e2);r.appendChild(bs);m.appendChild(r);return;
+    }
+    var row=el("div","prow"),tx=el("div");
+    tx.appendChild(el("div","en",c.en));tx.appendChild(el("div","pt",c.pt));
+    var ra=el("div","ra");
+    var sp=el("button","x","🔊");sp.type="button";sp.title="Ouvir";sp.setAttribute("aria-label","Ouvir");sp.onclick=function(){speak(c.en)};ra.appendChild(sp);
+    if(!d.virtual){
+      var ed=el("button","x","✎");ed.type="button";ed.title="Editar";ed.setAttribute("aria-label","Editar");ed.onclick=function(){editCard=c.id;draft={en:c.en,pt:c.pt};render()};ra.appendChild(ed);
+      var rm=el("button","x","×");rm.type="button";rm.title="Excluir";rm.setAttribute("aria-label","Excluir frase");rm.onclick=function(){d.cards=d.cards.filter(function(x){return x.id!==c.id});delete prog[c.id];save();jset(KP,prog);render()};ra.appendChild(rm);
+    }
+    row.appendChild(tx);row.appendChild(ra);m.appendChild(row);
+  });
+  if(!d.virtual){
+    var f=el("form","vadd");f.autocomplete="off";f.style.marginTop="16px";
+    var a1=el("input");a1.type="text";a1.id="prEn";a1.lang="en";a1.placeholder="Frase em inglês";a1.setAttribute("aria-label","Inglês");
+    var a2=el("input");a2.type="text";a2.id="prPt";a2.lang="pt-BR";a2.placeholder="Tradução em português";a2.setAttribute("aria-label","Português");
+    a1.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();a2.focus()}});
+    var ab=el("button","btn primary","Adicionar");ab.type="submit";
+    f.appendChild(a1);f.appendChild(a2);f.appendChild(ab);
+    f.onsubmit=function(e){
+      e.preventDefault();var en=a1.value.trim(),pt=a2.value.trim();
+      if(!en||!pt){(!en?a1:a2).focus();return}
+      d.cards.push({id:uid(),en:en,pt:pt});save();focusAdd=true;render();
+    };
+    m.appendChild(f);
+  }
+}
+
+function viewTrain(m){
+  var d=getDeck(sess.deck);if(!d){view="decks";return viewDecks(m)}
+  var top=el("div","prhead");
+  top.appendChild(btn("← Sair","btn",function(){view="deck";render()}));
+  if(!sess.done)top.appendChild(el("span","hint",(sess.idx+1)+" / "+sess.queue.length));
+  m.appendChild(top);
+  if(!sess.queue.length){
+    m.appendChild(el("div","empty","Nada para revisar agora 🎉 Você está em dia com este bloco."));
+    var b=btn("Treinar mesmo assim","btn primary wide",function(){startSession(d,true)});m.appendChild(b);return;
+  }
+  if(sess.done){
+    var s=el("div","fc");s.appendChild(el("div","lb","Sessão concluída"));
+    s.appendChild(el("div","q",sess.good+" de "+sess.queue.length+" na boa"));
+    s.appendChild(el("div","hint","Frases que você errou voltam mais cedo na próxima sessão."));
+    m.appendChild(s);
+    var t=el("div","tools");
+    t.appendChild(btn("Treinar de novo","btn primary",function(){startSession(d,true)}));
+    t.appendChild(btn("Voltar ao bloco","btn",function(){view="deck";render()}));
+    m.appendChild(t);return;
+  }
+  m.appendChild(pbar(Math.round(sess.idx/sess.queue.length*100)));
+  var c=sess.queue[sess.idx],fc=el("div","fc");
+  var qLang=dir==="pt"?"Português":"Inglês",aLang=dir==="pt"?"Inglês":"Português";
+  var q=dir==="pt"?c.pt:c.en,a=dir==="pt"?c.en:c.pt;
+  fc.appendChild(el("div","lb",qLang));fc.appendChild(el("div","q",q));
+  if(dir==="en"){var sp=btn("🔊 Ouvir","btn",function(){speak(c.en)});sp.style.alignSelf="center";fc.appendChild(sp)}
+  if(sess.revealed){
+    fc.appendChild(el("div","lb",aLang));fc.appendChild(el("div","a",a));
+    if(dir==="pt"){var sp2=btn("🔊 Ouvir","btn",function(){speak(c.en)});sp2.style.alignSelf="center";fc.appendChild(sp2)}
+  }
+  m.appendChild(fc);
+  if(!sess.revealed){m.appendChild(btn("Mostrar resposta","btn primary wide",function(){sess.revealed=true;render()}))}
+  else{
+    var rt=el("div","rates");
+    rt.appendChild(btn("Ainda não","btn again",function(){answer("again")}));
+    rt.appendChild(btn("Quase","btn",function(){answer("hard")}));
+    rt.appendChild(btn("Sabia","btn primary",function(){answer("good")}));
+    m.appendChild(rt);
+  }
+}
+
+function render(){
+  var m=$("prMain");if(!m)return;m.textContent="";
+  var note=el("div","hint");note.id="prMsg";note.hidden=true;
+  if(view==="train"&&sess)viewTrain(m);else if(view==="deck")viewDeck(m);else viewDecks(m);
+  m.appendChild(note);
+  if(focusAdd){focusAdd=false;var f=$("prEn");if(f)f.focus()}
+}
+document.querySelector('#tabs [data-t="praticar"]').addEventListener("click",render);
+render();
+})();
+</script>
+
+<script>
 // Abas
 (function(){
 var tabs=document.querySelectorAll("#tabs button");
 function show(name){
-  if(name!=="notas"&&name!=="ingles")name="checklists";
+  if(name!=="notas"&&name!=="ingles"&&name!=="praticar")name="checklists";
   document.getElementById("tab-cl").hidden=name!=="checklists";
   document.getElementById("tab-nt").hidden=name!=="notas";
   document.getElementById("tab-vc").hidden=name!=="ingles";
+  document.getElementById("tab-pr").hidden=name!=="praticar";
   tabs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===name))});
 }
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);try{location.hash=b.dataset.t}catch(e){}}});
